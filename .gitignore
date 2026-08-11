@@ -1,0 +1,11 @@
+venv/
+base_resume.pdf
+__pycache__/
+*.pyc
+*.pyo
+naukri_state.json
+jobs_queue.json
+apply_commands/
+tailored_resumes/
+*.env
+.env
