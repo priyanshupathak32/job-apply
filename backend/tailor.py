@@ -23,7 +23,7 @@ import json
 PROVIDER = os.environ.get("TAILOR_PROVIDER", "anthropic")  # "anthropic" or "groq"
 
 ANTHROPIC_MODEL = "claude-sonnet-5"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 if PROVIDER == "anthropic":
     import anthropic
@@ -79,7 +79,7 @@ def tailor_resume(base_resume_text: str, job_description: str) -> dict:
     else:  # groq
         response = client.chat.completions.create(
             model=GROQ_MODEL,
-            max_tokens=2000,
+            max_tokens=4000,  # gpt-oss is a reasoning model; leave room for reasoning tokens
             messages=[
                 {"role": "system", "content": TAILOR_SYSTEM_PROMPT},
                 {"role": "user", "content": user_content},
